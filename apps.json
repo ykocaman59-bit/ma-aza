@@ -1,0 +1,13 @@
+{
+  "apps": [
+    {
+      "name": "Örnek Uygulama",
+      "packageName": "com.ornek.uygulama",
+      "version": "1.0",
+      "size": "12 MB",
+      "description": "Buraya uygulamanın kısa açıklamasını yaz.",
+      "apkUrl": "https://example.com/ornek.apk",
+      "sha256": "APK_DOSYASININ_SHA256_DEGERI"
+    }
+  ]
+}
