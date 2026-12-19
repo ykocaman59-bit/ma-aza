@@ -2,6 +2,12 @@ name: APK Derle
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "apps.json"
+      - "README.txt"
+      - "README.md"
 
 permissions:
   contents: write
@@ -27,10 +33,18 @@ jobs:
 
       - run: sha256sum magaza.apk | tee magaza.apk.sha256
 
-      - uses: softprops/action-gh-release@v2
+      - name: Actions'a yukle (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: magaza-apk
+          path: |
+            magaza.apk
+            magaza.apk.sha256
+
+      - name: Releases'e yukle
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
           files: |
             magaza.apk
             magaza.apk.sha256
-
