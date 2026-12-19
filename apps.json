@@ -5,7 +5,11 @@
       "packageName": "com.ornek.uygulama",
       "version": "1.0",
       "size": "12 MB",
+      "category": "Araçlar",
       "description": "Buraya uygulamanın kısa açıklamasını yaz.",
+      "changelog": "İlk sürüm.",
+      "iconUrl": "",
+      "screenshots": [],
       "apkUrl": "https://example.com/ornek.apk",
       "sha256": "APK_DOSYASININ_SHA256_DEGERI"
     }
