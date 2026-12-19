@@ -1,1 +1,40 @@
+name: APK Derle ve Release'e Yukle
 
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: APK derle
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK adini duzenle
+        run: cp app/build/outputs/apk/debug/app-debug.apk magaza.apk
+
+      - name: Hash hesapla
+        run: sha256sum magaza.apk | tee magaza.apk.sha256
+
+      - name: Release'e yukle
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            magaza.apk
+            magaza.apk.sha256
