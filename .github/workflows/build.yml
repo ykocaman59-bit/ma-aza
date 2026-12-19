@@ -1,9 +1,7 @@
-name: APK Derle ve Release'e Yukle
+name: APK Derle
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -23,18 +21,15 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: APK derle
-        run: gradle assembleDebug --no-daemon
+      - run: gradle assembleDebug --no-daemon
 
-      - name: APK adini duzenle
-        run: cp app/build/outputs/apk/debug/app-debug.apk magaza.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk magaza.apk
 
-      - name: Hash hesapla
-        run: sha256sum magaza.apk | tee magaza.apk.sha256
+      - run: sha256sum magaza.apk | tee magaza.apk.sha256
 
-      - name: Release'e yukle
-        uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.${{ github.run_number }}
           files: |
             magaza.apk
             magaza.apk.sha256
