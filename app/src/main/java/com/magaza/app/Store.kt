@@ -14,7 +14,7 @@ import java.net.URL
 import java.security.MessageDigest
 
 // >>> BURAYI KENDİ apps.json ADRESİNLE DEĞİŞTİR (HTTPS olmalı) <<<
-const val CATALOG_URL = "https://raw.githubusercontent.com/KULLANICI/REPO/main/apps.json"
+const val CATALOG_URL = "https://raw.githubusercontent.com/ykocaman59-bit/ma-aza/main/apps.json"
 
 data class AppItem(
     val name: String,
