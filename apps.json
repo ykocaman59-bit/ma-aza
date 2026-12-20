@@ -1,17 +1,15 @@
 {
   "apps": [
     {
-      "name": "Örnek Uygulama",
-      "packageName": "com.ornek.uygulama",
-      "version": "1.0",
-      "size": "12 MB",
-      "category": "Araçlar",
-      "description": "Buraya uygulamanın kısa açıklamasını yaz.",
+      "name": "Kur'an Dinle PRO+",
+      "packageName": "com.kuran.pro",
+      "version": "1.0.0",
+      "size": "3,7 MB",
+      "category": "Din",
+      "description": "Kur'an-ı Kerim dinleme uygulaması.",
       "changelog": "İlk sürüm.",
-      "iconUrl": "",
-      "screenshots": [],
-      "apkUrl": "https://example.com/ornek.apk",
-      "sha256": "APK_DOSYASININ_SHA256_DEGERI"
+      "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/kurandinle-1.0/KuranDinlePro.apk",
+      "sha256": "24007814993581345c2549288d895a4bcae9b704969910df5a0533f0dc49a38d"
     }
   ]
 }
