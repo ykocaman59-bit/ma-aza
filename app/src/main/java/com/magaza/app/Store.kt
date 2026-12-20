@@ -1,11 +1,16 @@
 package com.magaza.app
 
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.os.Build
 import android.net.Uri
 import android.provider.Settings
-import androidx.core.content.FileProvider
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -60,6 +65,11 @@ object Catalog {
 }
 
 object Installer {
+    /** Kurulumu süren uygulamalar, hata/iptal mesajları ve kurulum sonrası yenileme sayacı */
+    val installing = mutableStateMapOf<String, Boolean>()
+    val messages = mutableStateMapOf<String, String>()
+    val installTick = mutableIntStateOf(0)
+
     fun installedVersion(ctx: Context, pkg: String): String? = try {
         ctx.packageManager.getPackageInfo(pkg, 0).versionName
     } catch (e: PackageManager.NameNotFoundException) {
@@ -123,8 +133,8 @@ object Installer {
             file
         }
 
-    /** Kurulum ekranını açar. İzin yoksa ayar ekranına gönderir ve false döner. */
-    fun install(ctx: Context, file: File): Boolean {
+    /** PackageInstaller ile kurar. İzin yoksa ayar ekranına gönderir ve false döner. */
+    suspend fun install(ctx: Context, file: File, pkg: String): Boolean {
         if (!ctx.packageManager.canRequestPackageInstalls()) {
             ctx.startActivity(
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${ctx.packageName}"))
@@ -132,12 +142,79 @@ object Installer {
             )
             return false
         }
-        val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
-        ctx.startActivity(
-            Intent(Intent.ACTION_VIEW)
-                .setDataAndType(uri, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
+        messages.remove(pkg)
+        installing[pkg] = true
+        try {
+            withContext(Dispatchers.IO) {
+                val installer = ctx.packageManager.packageInstaller
+                val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+                params.setAppPackageName(pkg)
+                if (Build.VERSION.SDK_INT >= 31) {
+                    params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+                }
+                val id = installer.createSession(params)
+                installer.openSession(id).use { session ->
+                    file.inputStream().use { input ->
+                        session.openWrite("apk", 0, file.length()).use { out ->
+                            input.copyTo(out)
+                            session.fsync(out)
+                        }
+                    }
+                    val intent = Intent(ctx, InstallReceiver::class.java).setAction(InstallReceiver.ACTION)
+                    val pi = PendingIntent.getBroadcast(
+                        ctx, id, intent,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                    )
+                    session.commit(pi.intentSender)
+                }
+            }
+        } catch (e: Exception) {
+            installing.remove(pkg)
+            messages[pkg] = "Kurulum başlatılamadı: ${e.message}"
+        }
         return true
+    }
+}
+
+/** Android'in kurulum sonucunu bildirdiği alıcı */
+class InstallReceiver : BroadcastReceiver() {
+    @Suppress("DEPRECATION")
+    override fun onReceive(context: Context, intent: Intent) {
+        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+        val pkg = intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME)
+        when (status) {
+            PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+                val confirm: Intent? = if (Build.VERSION.SDK_INT >= 33) {
+                    intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+                } else {
+                    intent.getParcelableExtra(Intent.EXTRA_INTENT)
+                }
+                confirm?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
+            PackageInstaller.STATUS_SUCCESS -> {
+                pkg?.let {
+                    Installer.installing.remove(it)
+                    Installer.messages.remove(it)
+                }
+                Installer.installTick.intValue++
+            }
+            PackageInstaller.STATUS_FAILURE_ABORTED -> {
+                pkg?.let {
+                    Installer.installing.remove(it)
+                    Installer.messages[it] = "Kurulum iptal edildi."
+                }
+            }
+            else -> {
+                pkg?.let {
+                    Installer.installing.remove(it)
+                    val m = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "bilinmeyen hata"
+                    Installer.messages[it] = "Kurulum başarısız: $m"
+                }
+            }
+        }
+    }
+
+    companion object {
+        const val ACTION = "com.magaza.app.INSTALL_RESULT"
     }
 }

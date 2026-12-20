@@ -73,7 +73,7 @@ fun StoreApp() {
     }
     BackHandler(enabled = selectedPkg != null) { selectedPkg = null }
 
-    val installed = remember(tick, apps) {
+    val installed = remember(tick, Installer.installTick.intValue, apps) {
         apps.associate { it.packageName to Installer.installedVersion(ctx, it.packageName) }
     }
 
@@ -84,7 +84,7 @@ fun StoreApp() {
             try {
                 val f = Installer.download(ctx, item) { progress[item.packageName] = it }
                 progress.remove(item.packageName)
-                if (!Installer.install(ctx, f)) {
+                if (!Installer.install(ctx, f, item.packageName)) {
                     errors[item.packageName] = "Önce izni ver, sonra tekrar dene."
                 }
             } catch (e: Exception) {
@@ -107,7 +107,8 @@ fun StoreApp() {
                 item = selected,
                 installed = installed[selected.packageName],
                 progress = progress[selected.packageName],
-                error = errors[selected.packageName],
+                installing = Installer.installing[selected.packageName] == true,
+                error = errors[selected.packageName] ?: Installer.messages[selected.packageName],
                 onBack = { selectedPkg = null },
                 onAction = { onAction(selected) },
                 ctx = ctx
@@ -221,7 +222,8 @@ fun HomeScreen(
                             item = item,
                             installed = installed[item.packageName],
                             progress = progress[item.packageName],
-                            error = errors[item.packageName],
+                            installing = Installer.installing[item.packageName] == true,
+                            error = errors[item.packageName] ?: Installer.messages[item.packageName],
                             onClick = { onOpenDetail(item) },
                             onAction = { onAction(item) }
                         )
@@ -237,6 +239,7 @@ fun AppRow(
     item: AppItem,
     installed: String?,
     progress: Float?,
+    installing: Boolean,
     error: String?,
     onClick: () -> Unit,
     onAction: () -> Unit
@@ -272,11 +275,14 @@ fun AppRow(
                     }
                 }
                 Spacer(Modifier.width(8.dp))
-                ActionButton(installed, item.version, progress, onAction)
+                ActionButton(installed, item.version, progress, installing, onAction)
             }
             if (progress != null) {
                 Spacer(Modifier.height(10.dp))
                 LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+            } else if (installing) {
+                Spacer(Modifier.height(10.dp))
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             }
             if (error != null) {
                 Spacer(Modifier.height(6.dp))
@@ -287,17 +293,18 @@ fun AppRow(
 }
 
 @Composable
-fun ActionButton(installed: String?, version: String, progress: Float?, onClick: () -> Unit) {
+fun ActionButton(installed: String?, version: String, progress: Float?, installing: Boolean, onClick: () -> Unit) {
     val label = when {
         progress != null -> "${(progress * 100).toInt()}%"
+        installing -> "Kuruluyor"
         installed == null -> "Yükle"
         installed != version -> "Güncelle"
         else -> "Aç"
     }
-    if (progress == null && installed != null && installed == version) {
+    if (progress == null && !installing && installed != null && installed == version) {
         FilledTonalButton(onClick = onClick) { Text(label) }
     } else {
-        Button(onClick = onClick, enabled = progress == null) { Text(label) }
+        Button(onClick = onClick, enabled = progress == null && !installing) { Text(label) }
     }
 }
 
@@ -349,6 +356,7 @@ fun DetailScreen(
     item: AppItem,
     installed: String?,
     progress: Float?,
+    installing: Boolean,
     error: String?,
     onBack: () -> Unit,
     onAction: () -> Unit,
@@ -384,13 +392,14 @@ fun DetailScreen(
             Box(Modifier.weight(1f)) {
                 val label = when {
                     progress != null -> "İndiriliyor %${(progress * 100).toInt()}"
+                    installing -> "Kuruluyor..."
                     installed == null -> "Yükle"
                     installed != item.version -> "Güncelle"
                     else -> "Aç"
                 }
                 Button(
                     onClick = onAction,
-                    enabled = progress == null,
+                    enabled = progress == null && !installing,
                     modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) { Text(label) }
             }
@@ -404,6 +413,9 @@ fun DetailScreen(
         if (progress != null) {
             Spacer(Modifier.height(10.dp))
             LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp))
+        } else if (installing) {
+            Spacer(Modifier.height(10.dp))
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp))
         }
         if (error != null) {
             Spacer(Modifier.height(8.dp))
