@@ -1,31 +1,26 @@
-{
-  "apps": [
-    {
-      "name": "Kur'an Dinle PRO+",
-      "packageName": "com.kuran.pro",
-      "version": "1.0.0",
-      "size": "3,7 MB",
-      "category": "Din",
-      "description": "Kur'an-ı Kerim dinleme uygulaması.",
-      "changelog": "İlk sürüm.",
-      "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/kurandinle-1.0/KuranDinlePro.apk",
-      "sha256": "24007814993581345c2549288d895a4bcae9b704969910df5a0533f0dc49a38d"
-    }
-  ]
-}
-{
-  "id": "istanbul-sende",
-  "name": "İstanbul Sende",
-  "packageName": "com.kocamanyazilim.istanbulsendepro",
-  "developer": "NoveriaX Mobile",
-  "category": "Rehber & Bilgi",
-  "apkFile": "IstanbulSende.apk",
-  "downloadUrl": "KOPYALADIGIN_RELEASE_APK_LINKI",
-  "shortDesc": "İstanbul yerel rehberi ve kamuya açık bilgi kartları (resmi kurum uygulaması değildir).",
-  "disclaimer": "Bağımsız uygulamadır; İBB, valilik veya herhangi bir resmi devlet kurumu ile bağlantısı yoktur.",
-  "sources": [
-    "https://www.turkiye.gov.tr",
-    "https://www.istanbul.gov.tr",
-    "https://www.ibb.istanbul"
-  ]
-}
+[
+  {
+    "id": "kuran-dinle-pro",
+    "name": "Kur'an Dinle PRO+",
+    "category": "Din",
+    "apkFile": "KuranDinlePro.apk",
+    "downloadUrl": "MEVCUT_KURAN_DINLE_LINKI",
+    "shortDesc": "Kur'an-ı Kerim dinleme uygulaması."
+  },
+  {
+    "id": "istanbul-sende",
+    "name": "İstanbul Sende",
+    "packageName": "com.kocamanyazilim.istanbulsendepro",
+    "developer": "NoveriaX Mobile",
+    "category": "Rehber & Bilgi",
+    "apkFile": "IstanbulSende.apk",
+    "downloadUrl": "ISTANBUL_SENDE_RELEASE_LINKI",
+    "shortDesc": "İstanbul yerel rehberi ve kamuya açık bilgi kartları (resmi kurum uygulaması değildir).",
+    "disclaimer": "Bağımsız uygulamadır; İBB, valilik veya herhangi bir resmi devlet kurumu ile bağlantısı yoktur.",
+    "sources": [
+      "https://www.turkiye.gov.tr",
+      "https://www.istanbul.gov.tr",
+      "https://www.ibb.istanbul"
+    ]
+  }
+]
