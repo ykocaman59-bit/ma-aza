@@ -10,6 +10,17 @@
       "changelog": "İlk sürüm.",
       "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/kurandinle-1.0/KuranDinlePro.apk",
       "sha256": "24007814993581345c2549288d895a4bcae9b704969910df5a0533f0dc49a38d"
+    },
+    {
+      "name": "İstanbul Sende",
+      "packageName": "com.kocamanyazilim.istanbulsendepro",
+      "version": "1.0.0",
+      "size": "APK_BOYUTU_MB",
+      "category": "Rehber & Bilgi",
+      "description": "Bağımsız İstanbul yerel rehberi ve bilgilendirme uygulaması. Resmi devlet/belediye/valilik uygulaması değildir; güncel bilgiler için .gov.tr kaynaklarını esas alın.",
+      "changelog": "İlk sürüm; resmi kaynak uyarıları eklendi.",
+      "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/istanbulsende-1.0/IstanbulSende.apk",
+      "sha256": "ISTANBUL_SENDE_SHA256_BURAYA"
     }
   ]
 }
