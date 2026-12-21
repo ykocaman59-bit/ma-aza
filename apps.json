@@ -13,3 +13,19 @@
     }
   ]
 }
+{
+  "id": "istanbul-sende",
+  "name": "İstanbul Sende",
+  "packageName": "com.kocamanyazilim.istanbulsendepro",
+  "developer": "NoveriaX Mobile",
+  "category": "Rehber & Bilgi",
+  "apkFile": "IstanbulSende.apk",
+  "downloadUrl": "KOPYALADIGIN_RELEASE_APK_LINKI",
+  "shortDesc": "İstanbul yerel rehberi ve kamuya açık bilgi kartları (resmi kurum uygulaması değildir).",
+  "disclaimer": "Bağımsız uygulamadır; İBB, valilik veya herhangi bir resmi devlet kurumu ile bağlantısı yoktur.",
+  "sources": [
+    "https://www.turkiye.gov.tr",
+    "https://www.istanbul.gov.tr",
+    "https://www.ibb.istanbul"
+  ]
+}
