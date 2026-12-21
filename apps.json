@@ -3,6 +3,7 @@
     {
       "id": "kuran-dinle-pro",
       "name": "Kur'an Dinle PRO+",
+      "packageName": "KURAN_DINLE_PRO_PAKET_ADI",
       "category": "Din",
       "size": "3,7 MB",
       "shortDesc": "Kur'an-ı Kerim dinleme uygulaması.",
