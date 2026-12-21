@@ -20,7 +20,7 @@
       "description": "Bağımsız İstanbul yerel rehberi ve bilgilendirme uygulaması. Resmi devlet/belediye/valilik uygulaması değildir; güncel bilgiler için .gov.tr kaynaklarını esas alın.",
       "changelog": "İlk sürüm; resmi kaynak uyarıları eklendi.",
       "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/istanbulsende-1.0/Istanbul-Sende.apk",
-      "sha256": "ISTANBUL_SENDE_SHA256_BURAYA"
+      "sha256": "dfc884793fde3d60c0cdb972d6c27f471aea5309e65e3ebb83a080439f489085"
     }
   ]
 }
