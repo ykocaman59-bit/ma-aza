@@ -15,11 +15,11 @@
       "name": "İstanbul Sende",
       "packageName": "com.kocamanyazilim.istanbulsendepro",
       "version": "1.0.0",
-      "size": "APK_BOYUTU_MB",
+      "size": "4,14 MB",
       "category": "Rehber & Bilgi",
       "description": "Bağımsız İstanbul yerel rehberi ve bilgilendirme uygulaması. Resmi devlet/belediye/valilik uygulaması değildir; güncel bilgiler için .gov.tr kaynaklarını esas alın.",
       "changelog": "İlk sürüm; resmi kaynak uyarıları eklendi.",
-      "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/istanbulsende-1.0/IstanbulSende.apk",
+      "apkUrl": "https://github.com/ykocaman59-bit/ma-aza/releases/download/istanbulsende-1.0/Istanbul-Sende.apk",
       "sha256": "ISTANBUL_SENDE_SHA256_BURAYA"
     }
   ]
